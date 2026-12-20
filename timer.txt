@@ -1,0 +1,63 @@
+#include <chrono>
+#include <ctime>
+#include <iostream>
+#include <thread>
+#include <fstream>
+
+using namespace std; 
+
+   int seconds;
+   int minutes;
+   int hours;
+   char start;
+   
+string getTime(){
+   time_t timestamp;
+   struct tm* st;
+   time(&timestamp);
+   st = localtime(&timestamp);
+   return asctime(st);
+   }
+   
+
+   
+int main()
+{
+ 
+   
+   cout<<getTime();
+   
+   cout<<"enter seconds\n";
+   
+   cin>>seconds;
+   cout<<"enter minutes\n";
+   cin>>minutes;
+   cout<<"enter hours\n";
+   cin>>hours;
+   
+   cout<<"start timer for "<<hours<<" hours "<<minutes<<" minutes and "<<seconds<<" seconds? press x to start\n";
+   cin>>start;
+   
+   if(start == 'x'){
+   while(seconds > 0 ){
+       cout<<"seconds remaining:"<<seconds<<"\n";
+       this_thread::sleep_for(chrono::seconds(1));
+       seconds--;}
+   while(minutes > 0){ 
+        cout<<"minutes remaining:"<<minutes<<"\n";
+        this_thread::sleep_for(chrono::minutes(1));
+        minutes--;}
+   while(hours > 0){ 
+   cout<<"hours remaining:"<<hours<<"\n";
+        this_thread::sleep_for(chrono::hours(1));
+        hours--;}
+   }else{
+       cout<<"error";
+   }
+   
+   
+   cout<<"times up!\n"<<getTime(); 
+   }
+
+    return 0;
+}
